@@ -7221,10 +7221,8 @@ def main():
         chart_top_customers(f_customer_ns)
 
     with customer_detail_col:
-        # Detail table uses sheet 10 monthly Total, independently of Top 15 source.
-        customer_service_detail = apply_filters(single_service, year, month, office)
-        customer_service_detail = customer_service_detail.rename(columns={"Total": "Volume"})
-        customer_detail_volume_table(customer_service_detail)
+        # Use the same filtered sheet 11 customer volume as the Top 15 chart.
+        customer_detail_volume_table(f_customer_ns)
 
 
     section_title("3. Workload per PIC")
